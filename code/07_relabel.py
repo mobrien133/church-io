@@ -1,4 +1,4 @@
-"""Step 7. Table 7: pooled medians when a failing program is folded into a passing neighbor (Section 5.5).
+"""Step 7. Table E1: pooled medians when a failing program is folded into a passing neighbor (Section 5.5).
 
 Each program's earnings are lognormal around its Scorecard median, with dispersion sigma drawn independently from the
 grid {0.3, 0.5, 0.7, 0.9, 1.2}; the pooled median is solved numerically for every combination (Cartesian product).
@@ -37,6 +37,6 @@ for k, (c, t) in cases.items():
     rows.append(dict(case=k, threshold=t, n_sigma_combinations=len(vals), min_pooled=round(min(vals)), max_pooled=round(max(vals)),
                      worst_margin=round(min(vals) - t), passes_all=min(vals) >= t))
 out = pd.DataFrame(rows)
-save(out, "table7_relabel.csv")
+save(out, "tableE1_relabel.csv")
 print(out.to_string(index=False))
 print(pd.read_csv(C.ACS / "acs_dispersion.csv").to_string(index=False))

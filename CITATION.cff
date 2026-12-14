@@ -1,19 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this package, please cite the paper and the package."
-title: "Replication package for: From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry"
+title: "Replication package for: Who Does a Program-Level Earnings Test Reach? Nominal Failure and Effective Exposure in Religious Higher Education"
 type: software
 authors:
   - family-names: "O'Brien"
     given-names: "Michael"
     orcid: "https://orcid.org/0009-0002-8028-843X"
-version: "1.02"
-doi: "10.5281/zenodo.24362050"
-date-released: "2026-11-18"
+version: "1.04"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24365289"
+    description: "Version 1.03, archived under the paper's former title"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/mobrien133/church-io"
 keywords:
   - earnings accountability
   - higher education
-  - industrial organization
+  - federal student aid
+  - program-level accountability
   - religion
   - replication

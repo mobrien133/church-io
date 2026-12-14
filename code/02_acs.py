@@ -13,9 +13,9 @@ Outputs (data/acs/):
   acs_field_<code>_by_state.csv bachelor's-only medians by state and field
   acs_all_ba_by_state.csv       bachelor's-only medians by state, all fields
   acs_theology_clergy.csv       clergy share and earnings, theology bachelor's holders
-  h7_bounds_acs_shifts.csv      median shifts when the housing allowance is added or stripped (Table 4, rows 2-5)
-  acs_naive_sum_shifts.csv      median shifts from a naive W-2 + Schedule SE sum (Table 4, rows 6-9)
-  acs_dispersion.csv            dispersion of log earnings by field (Table 7 grid)
+  h7_bounds_acs_shifts.csv      median shifts when the housing allowance is added or stripped (Table 2, rows 2-5)
+  acs_naive_sum_shifts.csv      median shifts from a naive W-2 + Schedule SE sum (Table 2, rows 6-9)
+  acs_dispersion.csv            dispersion of log earnings by field (Table E1 grid)
   acs_misc.csv                  clergy shares and the clergy median used in Section 4.3
 """
 import sys
