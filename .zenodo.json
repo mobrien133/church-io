@@ -1,11 +1,22 @@
 {
-  "title": "Replication package for: From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry",
+  "title": "Replication package for: Who Does a Program-Level Earnings Test Reach? Nominal Failure and Effective Exposure in Religious Higher Education",
   "upload_type": "software",
-  "description": "<p>Code and data that reproduce every table and figure in the paper. The pipeline scores religion and theology degree programs against the earnings test in the U.S. Department of Education's July 2026 final rule (91 FR 40136) using College Scorecard earnings, Federal Student Aid volume reports, IPEDS completions and residence, and ACS 2019–23 comparators, and measures the filters between nominal failure and economic exposure. ACS microdata are not redistributed (IPUMS terms); the derived statistics are included. Run <code>python run_all.py</code>.</p>",
+  "description": "<p>Code and data that reproduce every table and figure in the paper. The pipeline scores religion and theology degree programs against the earnings test in the U.S. Department of Education's July 2026 final rule (91 FR 40136) using College Scorecard earnings, Federal Student Aid volume reports, IPEDS completions and residence, and ACS 2019–23 comparators, and measures the filters between nominal failure and economic exposure. ACS microdata are not redistributed (IPUMS terms); the derived statistics are included. Run <code>python run_all.py</code>.</p><p>Version 1.04 retitles the package to match the paper and renumbers the output tables to match the paper's exhibits. Every table reproduces version 1.03 byte for byte. Earlier versions carry the paper's former title, &quot;From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry&quot;.</p>",
   "creators": [
-    {"name": "O'Brien, Michael", "orcid": "0009-0002-8028-843X"}
+    {
+      "name": "O'Brien, Michael",
+      "orcid": "0009-0002-8028-843X"
+    }
   ],
   "license": "cc-by-4.0",
-  "keywords": ["earnings accountability", "higher education", "industrial organization", "multiproduct firms", "religion", "replication package"],
-  "access_right": "open"
+  "keywords": [
+    "earnings accountability",
+    "higher education",
+    "federal student aid",
+    "program-level accountability",
+    "religion",
+    "replication package"
+  ],
+  "access_right": "open",
+  "version": "1.04"
 }

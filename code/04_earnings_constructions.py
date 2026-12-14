@@ -1,4 +1,4 @@
-"""Step 4. Table 4: failing programs under alternative earnings constructions (Section 4.3).
+"""Step 4. Table 2: failing programs under alternative earnings constructions (Section 4.3).
 
 Each row moves every program median by a field-level percentage shift computed in step 2 from the ACS microdata:
   - allowance added or stripped (h7_bounds_acs_shifts.csv, one-third of clergy opted out of Social Security), scaling the
@@ -64,7 +64,7 @@ for lab, d39, d38, dg in rows:
     out.append(r)
 t = pd.DataFrame(out)
 t["ba_fail"] = t.ba_fail.astype("Int64")
-save(t, "table4_earnings_constructions.csv")
+save(t, "table2_earnings_constructions.csv")
 print(t.to_string(index=False))
 
 # Programs that fail on the national comparator but pass in-state, at an 11 percent downward shift

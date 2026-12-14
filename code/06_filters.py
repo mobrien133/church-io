@@ -1,4 +1,4 @@
-"""Step 6. The filters (Section 5; Sections 2.3 and 7 for the carve-out): Table 5 (cascade) and Table 6 (loan exposure).
+"""Step 6. The filters (Section 5; Sections 2.3 and 7 for the carve-out): Table 3 (cascade) and Table 4 (loan exposure).
 
 Carve-out: no Direct Loans disbursed in award years 2021-22 to 2025-26 (34 CFR 668.14(h)(3)(i)).
 Yeshivas and rabbinical colleges in the federal files are identified by name (pattern below), excluding Yeshiva University.
@@ -33,7 +33,7 @@ print(f"institutions offering a religion bachelor's: {len(rb)}; no Direct Loans:
 print("  others:", "; ".join(rnd[rnd.yeshiva_fsa != True].school))
 rb.to_csv(C.DER / "religion_ba_institutions.csv", index=False)
 
-# ---------- Table 5: cascade ----------
+# ---------- Table 3: cascade ----------
 ba = pd.read_csv(C.DER / "ba_robustness.csv", dtype={"CIPCODE": str, "opeid6": str})
 ba["no_dl_5y"] = ba.no_dl_5y.astype(str).eq("True")
 E = ba.earners4.sum()
@@ -52,9 +52,9 @@ t5 = pd.DataFrame([
     ("4. Loan exposure", "Bounded, not removed", len(tested), int(tested.earners4.sum()), round(100 * tested.earners4.sum() / E, 1)),
     ("5. Folding into a passing program", "Possible response, lagged", len(tested), int(tested.earners4.sum()), round(100 * tested.earners4.sum() / E, 1))],
     columns=["filter", "kind", "programs", "earners", "pct_earners"])
-save(t5, "table5_cascade.csv")
+save(t5, "table3_cascade.csv")
 
-# Completions for the cohort floor and Table 6
+# Completions for the cohort floor and Table 4
 cs = []
 for fn in ["c2022_a_extract.csv", "c2023_a_extract.csv"]:
     c = pd.read_csv(C.IPEDS_DIR / fn, dtype={"CIPCODE": str}); c["year"] = fn[:5]; cs.append(c)
@@ -86,7 +86,7 @@ for name, cip4 in T6:
         r[f"ceiling_{lab}"] = stu + par; r[f"ceiling_{lab}_pct"] = round(100 * (stu + par) / aid, 1)
     rows.append(r)
 t6 = pd.DataFrame(rows)
-save(t6, "table6_loan_exposure.csv")
+save(t6, "table4_loan_exposure.csv")
 k = lambda c: (t6[c] / 1e3).round(0)
 print(t6[["program", "margin"]].assign(ug=k("ug_student_dl"), pplus=k("parent_plus"), grad=k("graduate_dl"), aid=k("aid"), alloc=k("alloc"),
       alloc_pct=t6.alloc_pct, c2=k("ceiling_half"), c2s=k("ceiling_half_student"), c2p=k("ceiling_half_parent"), c2pct=t6.ceiling_half_pct,
@@ -97,7 +97,7 @@ br = None
 ten = f[f.no_dl_5y].copy()
 ten = ten.merge(fi[["opeid6", "years_in_dl_report", "pell_recip_2526"]], on="opeid6", how="left")
 t5b = ten[["INSTNM", "CIPCODE", "earners4", "years_in_dl_report", "pell_recip_2526", "pell_usd_2526"]].rename(columns={"pell_usd_2526": "pell_usd_2526"})
-save(t5b, "tableA2_carveout_institutions.csv")
+save(t5b, "tableC2_carveout_institutions.csv")
 print(t5b.to_string(index=False))
 print(f"Pell 2025-26 at the ten: ${t5b.pell_usd_2526.sum()/1e6:.1f}M")
 

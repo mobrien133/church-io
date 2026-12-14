@@ -30,7 +30,7 @@ print(f"CIP 39: {len(c39)} programs; median margin {m39.median():,.0f}; margin <
 c3802 = ba[ba.CIPCODE == "3802"]
 print(f"CIP 38.02: failing share of earners {100*c3802.earners4[c3802.fail_rule].sum()/c3802.earners4.sum():.1f}%")
 
-# Table 3: by field, religion fields at the rule threshold, comparison fields at state thresholds
+# Table 1: by field, religion fields at the rule threshold, comparison fields at state thresholds
 FIELDS = [("3801", "Philosophy"), ("3802", "Religion/Religious Studies"), ("3902", "Bible/Biblical Studies"), ("3903", "Missions"),
           ("3904", "Religious Education"), ("3906", "Theological/Ministerial Studies"), ("3907", "Pastoral Counseling"),
           ("4201", "Psychology, General"), ("4407", "Social Work"), ("4511", "Sociology")]
@@ -42,7 +42,7 @@ for cip, name in FIELDS:
     fl = r.earn4 < th
     rows.append(dict(cip=f"{cip[:2]}.{cip[2:]}", field=name, programs_offered=len(x), reported=len(r), median=r.earn4.median(),
                      fail=int(fl.sum()), fail_pct_earners=round(100 * r.earners4[fl].sum() / r.earners4.sum(), 1)))
-save(pd.DataFrame(rows), "table3_ba_by_field.csv")
+save(pd.DataFrame(rows), "table1_ba_by_field.csv")
 
 # ---------------- Graduate: CIP 39.06 at the master's and first-professional levels ----------------
 acs49 = pd.read_csv(C.ACS / "acs_field_49_by_state.csv").set_index("state")
@@ -84,7 +84,7 @@ t2 = pd.DataFrame([
     ("Programs below in-state lowest-of-three comparator (share of earners)",
      f"{int(g.fail_instate.sum())} ({100*g.earners4[g.fail_instate].sum()/g.earners4.sum():.1f}%)"),
 ], columns=["item", "value"])
-save(t2, "table2_graduate_theology.csv")
+save(t2, "tableB1_graduate_theology.csv")
 print(f"graduate: {len(g)} programs; in-state comparator below $45,000 for {int(((g.comp_instate > 1) & (g.comp_instate < 45000)).sum())}, "
       f"one dollar for {int((g.comp_instate <= 1).sum())}")
 print(g.groupby("type").earn4.median().round(0).to_string())

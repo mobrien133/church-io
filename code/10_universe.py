@@ -1,4 +1,4 @@
-"""Step 10. Appendix Table A1 and Section 5: the religion bachelor's universe and the unreported programs."""
+"""Step 10. Appendix Table C1 and Section 5: the religion bachelor's universe and the unreported programs."""
 import numpy as np
 import pandas as pd
 import config as C
@@ -24,7 +24,7 @@ flow = pd.DataFrame([("Scorecard records, CIP 38-39 bachelor's", n0), ("Excludin
                      ("Programs (OPEID6 x CIP)", len(g)), ("Earnings reported", int(g.earn4.notna().sum())),
                      ("Scored: reported, with a U.S. state threshold", int((g.earn4.notna() & g.state.notna()).sum()))],
                     columns=["step", "programs"])
-save(flow, "tableA1_flow.csv"); save(t, "tableA1_categories.csv", index=True)
+save(flow, "tableC1_flow.csv"); save(t, "tableC1_categories.csv", index=True)
 print(flow.to_string(index=False)); print(t.to_string())
 u = g[(g.cat == "unreported, potentially testable") & ~g.nodl]
 thmax = u.state.map(TH).fillna(C.NATIONAL_HS).clip(lower=C.NATIONAL_HS)

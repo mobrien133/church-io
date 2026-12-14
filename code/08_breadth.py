@@ -1,4 +1,4 @@
-"""Step 8. Table 8 and Section 5.5: breadth of the catalog at every credential level and the failing share of completions.
+"""Step 8. Table E2 and Section 5.5: breadth of the catalog at every credential level and the failing share of completions.
 
 Programs: six-digit CIP by award level with at least one first-major completion, IPEDS 2021-22 and 2022-23. The completions
 share of failing programs (CIP 38-39 bachelor's programs below the rule's threshold, completions at the four-digit level)
@@ -39,7 +39,7 @@ t = I.groupby("bucket").agg(institutions=("failing", "size"), with_failing=("fai
                             nonyeshiva=("yeshiva", lambda s: int((~s.astype(bool)).sum())),
                             nonyeshiva_failing=("failing", lambda s: int((s & ~I.loc[s.index, "yeshiva"].astype(bool)).sum())))
 t = t.reindex(["1", "2-3", "4-10", "11-30", "31 or more"])
-save(t, "table8_breadth.csv", index=True)
+save(t, "tableE2_breadth.csv", index=True)
 print(t.to_string())
 print("institutions:", len(I))
 print(I[I.failing].sort_values("fail_share_all", ascending=False)[["name", "n_prog_all", "levels", "compl_all", "fail_compl", "fail_share_all"]].round(3).to_string())

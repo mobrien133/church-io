@@ -1,7 +1,7 @@
-"""Step 5. Table 9 and Section 6.1: robust and conditional classifications of the religion bachelor's programs.
+"""Step 5. Table F1 and Section 6.1: robust and conditional classifications of the religion bachelor's programs.
 
 Alternatives: state and national threshold for every program; the other threshold where the in-state share decides it;
-earnings x1.04 and x1.08 (timing); the housing allowance added or stripped at s = 15% and 50% (Table 4).
+earnings x1.04 and x1.08 (timing); the housing allowance added or stripped at s = 15% and 50% (Table 2).
 A program is a robust fail if it fails under the base and every alternative, a robust pass if it passes under all of them."""
 import numpy as np
 import pandas as pd
@@ -28,8 +28,8 @@ cnt = pd.DataFrame([dict(alternative=c, fail=int(S[c].sum()), pct_earners=round(
 print(cnt.to_string(index=False))
 t9 = r[(r["class"] != "robust pass") | r.fail10_rule | r.fail10_state].sort_values("margin_rule")
 save(t9[["INSTNM", "CIPCODE", "state", "instate", "earn4", "th_rule", "margin_rule", "earners4", "yeshiva", "class", "flips"]],
-     "table9_robustness.csv")
-save(cnt, "table9_counts_by_alternative.csv")
+     "tableF1_robustness.csv")
+save(cnt, "tableF1_counts_by_alternative.csv")
 
 g = pd.read_csv(C.DER / "grad_programs_scored.csv")
 for k in [1.04, 1.08]:
@@ -66,6 +66,6 @@ print(r.joint_class.value_counts().to_string())
 moved = r[(r["class"] == "robust pass") & (r.joint_class != "passes in every combination")]
 print(f"one-at-a-time robust passes that fail in some joint combination: {len(moved)}")
 cond = r[r.joint_class == "conditional"].sort_values("joint_fail_share", ascending=False)
-save(cond[["INSTNM", "CIPCODE", "state", "earn4", "th_rule", "margin_rule", "yeshiva", "class", "joint_fail_share"]].round(3), "table9_joint_conditional.csv")
+save(cond[["INSTNM", "CIPCODE", "state", "earn4", "th_rule", "margin_rule", "yeshiva", "class", "joint_fail_share"]].round(3), "tableF1_joint_conditional.csv")
 print(cond[["INSTNM", "CIPCODE", "margin_rule", "class", "joint_fail_share"]].round(2).to_string(index=False))
 r.to_csv(C.DER / "ba_robustness.csv", index=False)

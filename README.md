@@ -1,12 +1,12 @@
 # Replication package
 
-**From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry**
+**Who Does a Program-Level Earnings Test Reach? Nominal Failure and Effective Exposure in Religious Higher Education**
 
 Michael O'Brien ([ORCID 0009-0002-8028-843X](https://orcid.org/0009-0002-8028-843X))
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24362050.svg)](https://doi.org/10.5281/zenodo.24362050)
+Archived at Zenodo. Each release has its own DOI; the paper cites the DOI of the release it uses. Version 1.03 is https://doi.org/10.5281/zenodo.24365289.
 
-Archived at Zenodo: https://doi.org/10.5281/zenodo.24362050
+Version 1.04 retitles the package to match the paper and renumbers the output tables to match the paper's exhibits. Every table reproduces version 1.03 byte for byte. Versions 1.03 and earlier carry the paper's former title, *From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry*, and its former table numbers.
 
 This repository reproduces every table and figure in the paper from public data. `python run_all.py` runs the whole pipeline in about 20 seconds on a laptop.
 
@@ -18,7 +18,7 @@ The code scores religion and theology degree programs against the earnings test 
 2. the carve-out for institutions outside the Direct Loan program;
 3. the cohort floor;
 4. loan volumes;
-5. product-line breadth.
+5. the breadth of the catalog.
 
 The inputs are:
 
@@ -90,25 +90,25 @@ python run_all.py
 
 ## Tables and figures
 
-| Exhibit | Output | Script |
-|---|---|---|
-| Table 1 (the preview against the rule's measure) | Descriptive; no computation | — |
-| Table 2 | `output/tables/table2_graduate_theology.csv` | 03 |
-| Table 3 | `output/tables/table3_ba_by_field.csv` | 03 |
-| Table 4 | `output/tables/table4_earnings_constructions.csv` | 04 |
-| Table 5 | `output/tables/table5_cascade.csv` | 06 |
-| Table 6 | `output/tables/table6_loan_exposure.csv` | 06 |
-| Table 7 | `output/tables/table7_relabel.csv` | 07 |
-| Table 8 | `output/tables/table8_breadth.csv` | 08 |
-| Table 9 | `output/tables/table9_robustness.csv`, `table9_counts_by_alternative.csv`, `table9_joint_conditional.csv` (joint design) | 05 |
-| Table 10 (responses available) | Descriptive; no computation | — |
-| Table A1 | `output/tables/tableA1_flow.csv`, `tableA1_categories.csv` | 10 |
-| Table A2 | `output/tables/tableA2_carveout_institutions.csv` (failing shares from `data/derived/breadth_all_levels.csv`) | 06, 08 |
-| Unreported-program sensitivity (Section 5) | `output/tables/unreported_sensitivity.csv` | 10 |
-| Figure 1 | `output/figures/figure1.png` | 12 |
-| Figure 2 | `output/figures/figure2.png` | 12 |
-| Bootstrap intervals (Sections 4.1–4.2) | `output/tables/bootstrap_failure_shares.csv` | 11 |
-| In-text figures | `output/run_all.log` | 1–11 |
+| Exhibit | Output | Script | Number in v1.03 |
+|---|---|---|---|
+| Table 1 (bachelor's programs by field) | `output/tables/table1_ba_by_field.csv` | 03 | Table 3 |
+| Table 2 (alternative earnings constructions) | `output/tables/table2_earnings_constructions.csv` | 04 | Table 4 |
+| Table 3 (the filter cascade) | `output/tables/table3_cascade.csv` | 06 | Table 5 |
+| Table 4 (loan exposure) | `output/tables/table4_loan_exposure.csv` | 06 | Table 6 |
+| Figure 1 | `output/figures/figure1.png` | 12 | Figure 1 |
+| Figure 2 | `output/figures/figure2.png` | 12 | Figure 2 |
+| Table A1 (the preview against the rule's measure) | Descriptive; no computation | — | Table 1 |
+| Table B1 (graduate theology programs) | `output/tables/tableB1_graduate_theology.csv` | 03 | Table 2 |
+| Table C1 (program universe) | `output/tables/tableC1_flow.csv`, `tableC1_categories.csv` | 10 | Table A1 |
+| Table C2 (carve-out institutions) | `output/tables/tableC2_carveout_institutions.csv` (failing shares from `data/derived/breadth_all_levels.csv`) | 06, 08 | Table A2 |
+| Table E1 (folding simulations) | `output/tables/tableE1_relabel.csv` | 07 | Table 7 |
+| Table E2 (catalog breadth) | `output/tables/tableE2_breadth.csv` | 08 | Table 8 |
+| Table F1 (robustness) | `output/tables/tableF1_robustness.csv`, `tableF1_counts_by_alternative.csv`, `tableF1_joint_conditional.csv` (joint design) | 05 | Table 9 |
+| Table H1 (responses available) | Descriptive; no computation | — | Table 10 |
+| Unreported-program sensitivity (Section 5 and Appendix C) | `output/tables/unreported_sensitivity.csv` | 10 | — |
+| Bootstrap intervals (Sections 4.1–4.2) | `output/tables/bootstrap_failure_shares.csv` | 11 | — |
+| In-text figures | `output/run_all.log` | 1–11 | — |
 
 ## Definitions worth knowing
 
@@ -124,15 +124,15 @@ python run_all.py
 - **Yeshivas.**
   - In the Scorecard files, by institution name: Yeshiva, Talmud, Rabbinical, Mesivta or Medrash.
   - In the FSA files, by the broader name pattern in `code/06_filters.py`, excluding Yeshiva University.
-- **Housing-allowance shifts (Table 4).**
+- **Housing-allowance shifts (Table 2).**
   - The "added" and first "stripped" rows scale the ACS earnings of clergy who pay self-employment tax up or down by the allowance net of a one-third opt-out.
   - The stripped rows marked "W-2-only ACS base" and the naive-sum rows treat the ACS as recording W-2 wages only and compare the naive-sum, netted and W-2-only medians. The ACS cannot show which assumption is right, so the paper reports both.
-- **Direct Loan activity and the carve-out.** The FSA Direct Loan volume reports list only institutions with a loan originated or disbursed in the award year. An institution absent from all five reports (2021–22 to 2025–26) is coded as having no Direct Loan activity (`no_dl_5y`). The carve-out (34 CFR 668.14(h)(3)(i)) turns on Direct Loan *participation*, recorded on each institution's Eligibility and Certification Approval Report, which is not public. No activity is consistent with nonparticipation but does not establish it; Section 5.2 of the paper discusses the alternative route under 668.14(h)(3)(ii).
-- **Loan exposure (Table 6).**
+- **Direct Loan activity and the carve-out.** The FSA Direct Loan volume reports list only institutions with a loan originated or disbursed in the award year. An institution absent from all five reports (2021–22 to 2025–26) is coded as having no Direct Loan activity (`no_dl_5y`). The carve-out (34 CFR 668.14(h)(3)(i)) turns on Direct Loan *participation*, recorded on each institution's Eligibility and Certification Approval Report, which is not public. No activity is consistent with nonparticipation but does not establish it; Section 5.2 and Appendix C of the paper discuss the alternative route under 668.14(h)(3)(ii).
+- **Loan exposure (Table 4).**
   - Loan types from the Direct Loan volume reports: undergraduate student (subsidized + undergraduate unsubsidized), Parent PLUS, and graduate (graduate unsubsidized + Grad PLUS). Graduate loans are reported but excluded from the program measures.
   - Allocation: (undergraduate student + Parent PLUS) × the program's share of first-major bachelor's completions.
-  - Ceiling: min(undergraduate student loans, min(E, subsidized + unsubsidized recipients) × $12,500) + min(Parent PLUS, min(E, Parent PLUS recipients) × $20,000). E, estimated enrollment, is four years of four-digit completions divided by a completion rate of 1/2 or 1/3. Summing recipients across loan types overstates distinct borrowers, as an upper bound should; $20,000 is the Parent PLUS annual limit for new borrowing from July 1, 2026.
-  - The ceiling is an illustrative conditional bound, not a statutory maximum.
+  - Conditional borrowing scenario (named `ceiling` in the code): min(undergraduate student loans, min(E, subsidized + unsubsidized recipients) × $12,500) + min(Parent PLUS, min(E, Parent PLUS recipients) × $20,000). E, estimated enrollment, is four years of four-digit completions divided by a completion rate of 1/2 or 1/3. Summing recipients across loan types overstates distinct borrowers, as an upper bound should; $20,000 is the Parent PLUS annual limit for new borrowing from July 1, 2026.
+  - The scenario is illustrative and conditional on the completion rate. It is not a statutory maximum.
 - **Institutions outside the federal files.** Records with no match in the FSA volume files are treated as inside the loan program. Sixty-three CIP 38–39 bachelor's records have no match, and one reported graduate program does: the Southern Baptist Theological Seminary, which passes either way.
 
 ## License

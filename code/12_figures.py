@@ -78,7 +78,7 @@ ax.set_xlabel("Program median earnings four years after completion, minus the ru
 ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, p: f"{'−' if v < 0 else ''}${abs(v):.0f}k"))
 fig.text(0.01, 0.01, "Reported religion bachelor's programs (CIP 38 and 39), n = 237. Dot area ∝ earners in the cohort. Threshold: 2024 state "
          "high-school-only median, or the national median where the institution's first-time students are majority out-of-state. "
-         "Programs: six-digit CIP codes by award level with a first-major completion, IPEDS 2021–22 and 2022–23, all credential levels (as in Table 8).",
+         "Programs: six-digit CIP codes by award level with a first-major completion, IPEDS 2021–22 and 2022–23, all credential levels (as in Table E2).",
          fontsize=6.3, color=INK2, wrap=True)
 plt.tight_layout(rect=(0, 0.06, 1, 1)); plt.savefig(C.FIG / "figure2.png"); plt.close()
 print("figures written:", [p.name for p in C.FIG.glob("*.png")])

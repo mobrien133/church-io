@@ -12,26 +12,15 @@ institutions with no DL in any of 5 years: 580 of 5648
 no-DL institutions: 580; their Pell 2025-26: $1.42B
 
 ===== 02_acs
-HS-only median ratio to 89 FR 107130, states: median 1.061, range 0.999-1.126, within 10 percent 47 of 51
-national theology bachelor's median: 45000.0 n = 1756 | national all-bachelor's: 59539.0
-                     field     n  iqr_sigma
-                  theology  1744       0.51
-                psychology 19029       0.58
-public affairs/social work  3973       0.47
-                phil/relig  1983       0.66
-                                                     item     value
-                     clergy share, BA field 49 (theology)     0.208
-                   clergy share, BA field 48 (phil/relig)     0.022
-                          clergy share, Grad, BA field 49     0.288
-median earnings, clergy with graduate degrees, ages 27-34 52063.000
+IPUMS extract not present; using the committed ACS outputs in data/acs/.
 
 ===== 03_score_programs
 religion BA programs scored: 237; fail 14 (14.9% of earners); fail or within 10%: 19; earners 10,434
 in-state share between 0.40 and 0.60: 53
 CIP 39: 111 programs; median margin 13,253; margin < $10,000: 37; failing share of earners 2.0%
 CIP 38.02: failing share of earners 45.1%
-  -> output/tables/table3_ba_by_field.csv
-  -> output/tables/table2_graduate_theology.csv
+  -> output/tables/table1_ba_by_field.csv
+  -> output/tables/tableB1_graduate_theology.csv
 graduate: 106 programs; in-state comparator below $45,000 for 24, one dollar for 3
 type
 mostly MDiv (39.0602)    60748.0
@@ -45,7 +34,7 @@ Pentecostal Theological Seminary    TN 43960.0      20.0 mostly other theology 0
              Milligan University    TN 43743.0      18.0 mostly MDiv (39.0602) 0.875000
 
 ===== 04_earnings_constructions
-  -> output/tables/table4_earnings_constructions.csv
+  -> output/tables/table2_earnings_constructions.csv
                                       scenario shift_ba  ba_fail shift_grad  grad_fail_national  grad_fail_instate  pct_earners_national  pct_earners_instate  mdiv_national  mdiv_instate  instate_subset_of_national
                              Same construction    +0.0%       14      +0.0%                   5                  5                   1.8                  1.8              3             3                        True
                    W-2-only -> netted, s = 15%    +1.8%       14      +2.3%                   4                  4                   1.4                  1.4              2             2                        True
@@ -81,8 +70,8 @@ alternative  fail  pct_earners
      h_dn15    15         15.3
      h_up50    13         14.7
      h_dn50    17         15.9
-  -> output/tables/table9_robustness.csv
-  -> output/tables/table9_counts_by_alternative.csv
+  -> output/tables/tableF1_robustness.csv
+  -> output/tables/tableF1_counts_by_alternative.csv
 graduate x1.04: 2 below $45,000: Azusa Pacific University, Trevecca Nazarene University
 graduate x1.08: 2 below $45,000: Azusa Pacific University, Trevecca Nazarene University
 
@@ -92,7 +81,7 @@ passes in every combination    217
 conditional                     11
 fails in every combination       9
 one-at-a-time robust passes that fail in some joint combination: 2
-  -> output/tables/table9_joint_conditional.csv
+  -> output/tables/tableF1_joint_conditional.csv
                                INSTNM CIPCODE  margin_rule       class  joint_fail_share
     Mid-Atlantic Christian University    3902      -2471.0 robust fail              0.95
             Appalachian Bible College    3902      -2289.0 conditional              0.67
@@ -115,8 +104,8 @@ institutions offering a religion bachelor's: 1287; no Direct Loans: 112 with Pel
 
 == Cascade == fail 14 (1,551 earners, 14.9%); carve-out removes 10 (1,454 earners; 94% of failing earners); Pell at those institutions $85.8M
 inside the loan program: 4 (97 earners, 0.9%)
-  -> output/tables/table5_cascade.csv
-  -> output/tables/table6_loan_exposure.csv
+  -> output/tables/table3_cascade.csv
+  -> output/tables/table4_loan_exposure.csv
                                  program  margin      ug  pplus    grad     aid  alloc  alloc_pct     c2    c2s    c2p  c2pct     c3  c3pct
         Appalachian Bible College, 39.02   -2289   151.0    8.0     0.0   809.0  159.0       19.7  159.0  151.0    8.0   19.7  159.0   19.7
 Mid-Atlantic Christian University, 39.02   -2471   536.0  111.0     0.0  1040.0   69.0        6.7  261.0  150.0  111.0   25.1  336.0   32.3
@@ -127,7 +116,7 @@ Mid-Atlantic Christian University, 39.02   -2471   536.0  111.0     0.0  1040.0 
          Northpoint Bible College, 39.02    3839   152.0   16.0    31.0   391.0  168.0       42.9  168.0  152.0   16.0   42.9  168.0   42.9
      Maranatha Baptist University, 39.07    5459   717.0  376.0   157.0  2797.0   79.0        2.8 1017.0  717.0  300.0   36.3 1017.0   36.3
            Boston Baptist College, 39.02    6278    26.0    0.0     0.0    58.0   26.0       45.3   26.0   26.0    0.0   45.3   26.0   45.3
-  -> output/tables/tableA2_carveout_institutions.csv
+  -> output/tables/tableC2_carveout_institutions.csv
                                       INSTNM CIPCODE  earners4  years_in_dl_report  pell_recip_2526  pell_usd_2526
      Central Yeshiva Tomchei Tmimim Lubavitz    3802     108.0                   0            652.0     6700086.00
    Mesivta Torah Vodaath Rabbinical Seminary    3802      35.0                   0            223.0     1762108.29
@@ -145,7 +134,7 @@ Mid-Atlantic 39.02 bachelor's completions by year and major: {('c2022', 1): 1, (
 NYTS Direct Loans by year: {'2122': 1156693.0, '2223': 716623.0}
 
 ===== 07_relabel
-  -> output/tables/table7_relabel.csv
+  -> output/tables/tableE1_relabel.csv
                                                case  threshold  n_sigma_combinations  min_pooled  max_pooled  worst_margin  passes_all
              Crown 39.07 -> Bible 39.02 (MN 34,795)      34795                    25       37592       45294          2797        True
        Crown 39.07 -> Psych 42.01+42.28 (MN 34,795)      34795                   125       38261       52229          3466        True
@@ -162,7 +151,7 @@ public affairs/social work  3973       0.47
                 phil/relig  1983       0.66
 
 ===== 08_breadth
-  -> output/tables/table8_breadth.csv
+  -> output/tables/tableE2_breadth.csv
             institutions  with_failing  failing_over_half  nonyeshiva  nonyeshiva_failing
 bucket                                                                                   
 1                      8             6                  6           0                   0
@@ -202,8 +191,8 @@ at or within 10% of the line: [['Southeastern University', 'M'], ['Crown College
 graduate failures at a 16% shift by polity: {'G': 9, 'I': 7, 'C': 7, 'E': 2, 'M': 1} of {'G': 32, 'I': 29, 'C': 25, 'E': 19, 'M': 1}
 
 ===== 10_universe
-  -> output/tables/tableA1_flow.csv
-  -> output/tables/tableA1_categories.csv
+  -> output/tables/tableC1_flow.csv
+  -> output/tables/tableC1_categories.csv
                                          step  programs
       Scorecard records, CIP 38-39 bachelor's      2696
                         Excluding Puerto Rico      2678
