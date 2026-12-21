@@ -90,7 +90,8 @@ pd.DataFrame([dict(n=len(th), clergy_share=(th.clergy * th.PERWT).sum() / th.PER
                    med_clergy=wmed(th.INCEARN[th.clergy], th.PERWT[th.clergy]),
                    med_nonclergy=wmed(th.INCEARN[~th.clergy], th.PERWT[~th.clergy]))]).to_csv(C.ACS / "acs_theology_clergy.csv", index=False)
 
-# 3. Housing-allowance shifts. Allowance s as a share of W-2 wages; one-third of clergy opted out of Social Security.
+# 3. Housing-allowance shifts. Allowance s as a share of W-2 wages; one-third of clergy and other religious workers opted
+#    out of Social Security. 'clergy' here is OCC 2040 or OCCSOC 21-20xx, which includes other religious workers.
 groups = {"BA field 49 (theology)": (L.EDUCD == 101) & (L.DEGFIELD == 49),
           "BA field 48 (phil/relig)": (L.EDUCD == 101) & (L.DEGFIELD == 48),
           "Grad, BA field 49": L.EDUCD.isin([114, 115, 116]) & (L.DEGFIELD == 49)}
@@ -102,10 +103,13 @@ for g, m in groups.items():
     misc.append(dict(item=f"clergy share, {g}", value=round(share, 3)))
     for s in [0.15, 0.50]:
         for opt in [0.0, OPT]:
-            x = s * (1 - opt)
-            up = wmed(t.INCEARN.where(~cl, t.INCEARN * (1 + x)), t.PERWT)
-            dn = wmed(t.INCEARN.where(~cl, t.INCEARN / (1 + x)), t.PERWT)
-            rows.append(dict(group=g, n=len(t), clergy_share=round(share, 3), base=base, s=s, opt=round(opt, 2), x=round(x, 3),
+            # The opt-out share is a share of ministers: it keeps its earnings and the rest have the allowance added or
+            # removed in full (a mixture). Scaling every minister by s x (1 - opt) gives a different median.
+            a_, c_ = t[~cl], t[cl]
+            w_ = np.concatenate([a_.PERWT, c_.PERWT * (1 - opt), c_.PERWT * opt])
+            up = wmed(np.concatenate([a_.INCEARN, c_.INCEARN * (1 + s), c_.INCEARN]), w_)
+            dn = wmed(np.concatenate([a_.INCEARN, c_.INCEARN / (1 + s), c_.INCEARN]), w_)
+            rows.append(dict(group=g, n=len(t), clergy_share=round(share, 3), base=base, s=s, opt=round(opt, 2), x=s,
                              up_pct=round(up / base - 1, 4), dn_pct=round(dn / base - 1, 4)))
         # naive sum: SE-tax-paying clergy record (2+s)W, netted (1+s)W, W-2-only W; opted-out clergy W throughout
         a = t[~cl]; c = t[cl]
