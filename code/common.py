@@ -54,7 +54,7 @@ def instate_shares():
 
 
 def programs():
-    """Every Scorecard program in the extract, at the rule's unit, with state, financing, thresholds and polity.
+    """Every Scorecard program in the extract, at the four-digit Scorecard unit, with state, financing, thresholds and polity.
     Puerto Rico excluded; multi-campus records repeating a program's earnings dropped."""
     sc = raw_scorecard()
     inst = fsa_institutions()[["opeid6", "state", "type", "no_dl_5y", "dl_usd_2526", "pell_usd_2526", "years_with_dl", "dl_ug_recip_2526"]]

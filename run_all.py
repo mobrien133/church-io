@@ -5,7 +5,8 @@ import time
 from pathlib import Path
 
 STEPS = ["01_fsa_panel", "02_acs", "03_score_programs", "04_earnings_constructions", "05_robustness", "06_filters",
-         "07_relabel", "08_breadth", "09_polity", "10_universe", "11_bootstrap", "12_figures"]
+         "07_relabel", "08_breadth", "09_polity", "10_universe", "11_bootstrap", "12_figures",
+         "13_field_comparison", "14_field_placement", "15_appeal_and_allowance"]
 code = Path(__file__).resolve().parent / "code"
 log = Path(__file__).resolve().parent / "output" / "run_all.log"
 log.parent.mkdir(parents=True, exist_ok=True)

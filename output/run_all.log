@@ -237,3 +237,109 @@ Graduate theology (CIP 39.06) 106           1.8        0.4        3.9         4.
 
 ===== 12_figures
 figures written: ['figure1.png', 'figure2.png']
+
+===== 13_field_comparison
+== Group medians ==
+     level                     field            control  programs  programs_with_earnings  earners  median_earn_4yr  median_earn_1yr  median_debt  programs_with_debt  median_debt_to_earnings  no_earnings_share_4yr
+Bachelor's Religious studies (38.02) Private, nonprofit       573                      34     3001          44660.0          22281.0      20985.5                   8                    0.476                  0.227
+Bachelor's Religious studies (38.02)             Public       127                       8      198          52687.5          44149.5      23125.0                   1                    0.430                  0.322
+Bachelor's       Social work (44.07) Private, nonprofit       283                     140     4974          53537.0          42304.5      24754.5                  88                    0.441                  0.049
+Bachelor's       Social work (44.07)             Public       306                     268    21655          50995.5          41139.5      21250.0                 260                    0.409                  0.041
+Bachelor's    Theology/ministry (39) Private, nonprofit       989                     110     4427          44725.5          36660.5      22425.0                  75                    0.520                  0.116
+Bachelor's    Theology/ministry (39)             Public         2                       0        0              NaN              NaN          NaN                   0                      NaN                    NaN
+  Master's Religious studies (38.02) Private, nonprofit       149                       4      348          65111.0          51017.0      22289.0                   2                    0.407                  0.171
+  Master's Religious studies (38.02)             Public        38                       0        0              NaN              NaN          NaN                   0                      NaN                  1.000
+  Master's       Social work (44.07) Private, nonprofit       119                      79    15191          62913.0          57039.0      41000.0                  90                    0.753                  0.037
+  Master's       Social work (44.07)             Public       231                     185    27943          62412.0          55324.0      34500.0                 201                    0.548                  0.031
+  Master's    Theology/ministry (39) Private, nonprofit       824                     124     6613          59970.0          52509.0      35400.0                  66                    0.666                  0.097
+  Master's    Theology/ministry (39)             Public         1                       0        0              NaN              NaN          NaN                   0                      NaN                    NaN
+  -> output/tables/field_comparison_groups.csv
+== Within-institution pairs (religion minus social work) ==
+     level            religion_field                outcome  pairs  religion_median  social_work_median  median_difference  share_religion_lower  wilcoxon_p
+Bachelor's    Theology/ministry (39)           EARN_MDN_4YR     16        47734.000           50931.500          -5004.000                 0.750       0.051
+Bachelor's    Theology/ministry (39)           EARN_MDN_1YR      8        36465.750           41695.500          -2615.500                 0.875       0.078
+Bachelor's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN      8        24003.375           27000.000          -3803.625                 0.750       0.250
+Bachelor's    Theology/ministry (39)        no_earnings_4yr     15            0.038               0.020              0.000                 0.467       0.529
+Bachelor's Religious studies (38.02)           EARN_MDN_4YR     12        51623.500           51108.000          -1234.000                 0.667       0.301
+Bachelor's Religious studies (38.02)           EARN_MDN_1YR      4              NaN                 NaN                NaN                   NaN         NaN
+Bachelor's Religious studies (38.02) DEBT_ALL_STGP_EVAL_MDN      5        22438.000           22750.000            181.000                 0.400       0.812
+Bachelor's Religious studies (38.02)        no_earnings_4yr     10            0.077               0.036              0.048                 0.300       0.068
+  Master's    Theology/ministry (39)           EARN_MDN_4YR     12        59297.000           61654.000          -5563.000                 0.750       0.176
+  Master's    Theology/ministry (39)           EARN_MDN_1YR      8        48208.250           58554.000          -7747.500                 0.875       0.109
+  Master's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN     10        35604.500           41000.000          -4712.500                 0.700       0.492
+  Master's    Theology/ministry (39)        no_earnings_4yr     11            0.062               0.023              0.051                 0.091       0.019
+  Master's Religious studies (38.02)           EARN_MDN_4YR      0              NaN                 NaN                NaN                   NaN         NaN
+  Master's Religious studies (38.02)           EARN_MDN_1YR      0              NaN                 NaN                NaN                   NaN         NaN
+  Master's Religious studies (38.02) DEBT_ALL_STGP_EVAL_MDN      0              NaN                 NaN                NaN                   NaN         NaN
+  Master's Religious studies (38.02)        no_earnings_4yr      0              NaN                 NaN                NaN                   NaN         NaN
+  -> output/tables/field_comparison_within.csv
+private nonprofit theology bachelor's programs: 989; with published four-year earnings: 110
+institutions offering theology and social work (bachelor's or master's): 162; both at the bachelor's level: 131; both at the master's level: 49
+== Housing-allowance request refused and granted ==
+     level                         scenario  shift_pct  theology_median  public_social_work_median   gap  gap_pct  pairs  within_median_difference  share_theology_lower  wilcoxon_p  ba_fail  grad_fail_national  pct_grad_earners_national
+Bachelor's     Refused (published earnings)        0.0            44726                    50995.5 -6270    -12.3     16                     -5004                 0.750       0.051     14.0                   5                        1.8
+Bachelor's Granted, allowance 15% of salary        1.8            45535                    50995.5 -5460    -10.7     16                     -4222                 0.625       0.105     14.0                   4                        1.4
+Bachelor's Granted, allowance 50% of salary        6.3            47530                    50995.5 -3466     -6.8     16                     -2296                 0.562       0.528     13.0                   2                        0.8
+  Master's     Refused (published earnings)        0.0            59970                    62412.0 -2442     -3.9     12                     -5563                 0.750       0.176     14.0                   5                        1.8
+  Master's Granted, allowance 15% of salary        2.3            61331                    62412.0 -1081     -1.7     12                     -4323                 0.667       0.266     14.0                   4                        1.4
+  Master's Granted, allowance 50% of salary        7.1            64252                    62412.0  1840      2.9     12                     -1663                 0.583       0.677     13.0                   2                        0.8
+  -> output/tables/housing_request_comparison.csv
+
+===== 14_field_placement
+rebuilt data/acs/acs_field_placement.csv from field_placement_summary.csv
+      field           level  n_employed  in_labor_force  employed  unemployment_rate  in_field_narrow  in_field_broad  community_social_service  se_narrow  se_broad
+   Theology bachelor's only        1734           0.890     0.879              0.011            0.170           0.210                     0.234      0.009     0.010
+   Theology graduate degree         813           0.935     0.915              0.022            0.269           0.294                     0.358      0.016     0.016
+Social work bachelor's only        2463           0.883     0.856              0.031            0.257           0.350                     0.354      0.009     0.010
+Social work graduate degree        3238           0.944     0.933              0.012            0.429           0.538                     0.540      0.009     0.009
+  -> output/tables/field_placement.csv
+bachelor's only, narrow: social work minus theology = 0.086 (se 0.013, z = 6.9)
+bachelor's only, broad: social work minus theology = 0.139 (se 0.014, z = 10.2)
+graduate degree, narrow: social work minus theology = 0.161 (se 0.018, z = 9.0)
+graduate degree, broad: social work minus theology = 0.244 (se 0.018, z = 13.4)
+
+===== 15_appeal_and_allowance
+Rebuilt the four ACS summaries from phase2_results.json
+  -> output/tables/table7_credential_premium.csv
+                          occupation  median_hs  n_hs  median_ba  n_ba  median_grad  n_grad  ba_over_hs_log  ba_over_hs_se  ba_over_hs_pct  grad_over_ba_log  grad_over_ba_se  grad_over_ba_pct
+                       clergy (2040)    36000.0   158    45020.0  1038      52115.0    1043           0.281          0.101            32.5             0.079            0.035               8.2
+religious workers (2040, 2050, 2060)    33476.0   276    41845.0  1660      52063.0    1220           0.346          0.075            41.3             0.106            0.031              11.2
+          social workers (2011-2014)    40000.0   340    46251.0  3325      59351.0    3756           0.214          0.051            23.8             0.219            0.018              24.4
+social work, broad (2001-2016, 2025)    35867.0  1184    45020.0  7964      56275.0   10095           0.255          0.031            29.0             0.188            0.015              20.7
+  -> output/tables/field_placement_design.csv
+          level         definition  share  se_srs  se_design  design_effect  z_design
+bachelor's only             narrow 0.0864  0.0126     0.0167         1.7492    5.1837
+bachelor's only              broad 0.1393  0.0137     0.0184         1.8083    7.5538
+bachelor's only common (2001-2060) 0.1206  0.0140     0.0189         1.8175    6.3889
+graduate degree             narrow 0.1608  0.0178     0.0241         1.8281    6.6747
+graduate degree              broad 0.2436  0.0182     0.0247         1.8392    9.8564
+graduate degree common (2001-2060) 0.1816  0.0190     0.0263         1.9190    6.9135
+  -> output/tables/housing_opt_out.csv
+ allowance  opt_out  ba_shift_added  ba_fail_added  grad_shift_added  grad_fail_added  grad_fail_instate_added  ba_shift_stripped  ba_fail_stripped  grad_shift_stripped  grad_fail_stripped  grad_fail_instate_stripped  ba_shift_stripped_w2_base  ba_fail_stripped_w2_base  grad_shift_stripped_w2_base  grad_fail_stripped_w2_base  grad_fail_instate_stripped_w2_base
+      0.15    0.000             3.9             13               3.2                2                        2               -4.4                15                 -7.5                  12                           9                       -3.7                        15                         -3.1                           6                                   5
+      0.15    0.200             2.5             14               2.5                3                        3               -4.4                15                 -7.0                  12                           9                       -2.3                        15                         -2.6                           5                                   5
+      0.15    0.267             2.4             14               2.5                3                        3               -4.1                15                 -7.0                  12                           9                       -2.2                        15                         -2.4                           5                                   5
+      0.15    0.333             1.8             14               2.3                4                        4               -3.2                15                 -6.5                  11                           9                       -2.2                        15                         -2.4                           5                                   5
+      0.30    0.000             4.9             13               6.7                2                        2               -7.4                17                -10.7                  15                          12                       -4.7                        15                         -6.3                          11                                   9
+      0.30    0.200             4.9             13               6.7                2                        2               -6.7                16                -10.7                  15                          12                       -4.7                        15                         -5.1                           9                                   8
+      0.30    0.267             4.9             13               6.7                2                        2               -6.5                16                 -9.6                  14                          12                       -4.3                        15                         -5.1                           9                                   8
+      0.30    0.333             4.9             13               6.0                2                        2               -6.2                16                 -9.3                  14                          11                       -4.0                        15                         -4.3                           7                                   6
+      0.50    0.000             8.9             11              10.5                2                        2              -12.0                19                -15.7                  26                          22                       -8.2                        16                         -9.5                          14                                  12
+      0.50    0.200             6.7             12               9.6                2                        2              -10.0                18                -13.7                  20                          16                       -5.4                        15                         -6.3                          11                                   9
+      0.50    0.267             6.3             13               9.3                2                        2               -9.7                18                -12.1                  17                          14                       -4.7                        15                         -6.3                          11                                   9
+      0.50    0.333             6.3             13               7.1                2                        2               -8.3                17                -11.0                  15                          12                       -4.7                        15                         -5.1                           9                                   8
+  -> output/tables/table9_allowance_stress.csv
+Table 9 (one-third opted out): shift in percent, then failing programs against the national comparator
+allowance     0.15  0.30  0.50
+clergy_share                  
+0.29          -6.5  -9.3 -11.0
+0.50          -5.7 -11.6 -17.1
+0.70          -7.2 -13.2 -20.3
+0.90          -8.7 -16.1 -23.3
+allowance     0.15  0.30  0.50
+clergy_share                  
+0.29            11    14    15
+0.50            10    16    27
+0.70            12    19    35
+0.90            13    26    44
+one-fifth opted out: failures from 11 to 57

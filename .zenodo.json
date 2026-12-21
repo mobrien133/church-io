@@ -1,7 +1,7 @@
 {
-  "title": "Replication package for: Who Does a Program-Level Earnings Test Reach? Nominal Failure and Effective Exposure in Religious Higher Education",
+  "title": "Replication package for: Who Does a Program-Level Earnings Test Reach? Ministry Training, Field Placement and the Rulemaking Record",
   "upload_type": "software",
-  "description": "<p>Code and data that reproduce every table and figure in the paper. The pipeline scores religion and theology degree programs against the earnings test in the U.S. Department of Education's July 2026 final rule (91 FR 40136) using College Scorecard earnings, Federal Student Aid volume reports, IPEDS completions and residence, and ACS 2019–23 comparators, and measures the filters between nominal failure and economic exposure. ACS microdata are not redistributed (IPUMS terms); the derived statistics are included. Run <code>python run_all.py</code>.</p><p>Version 1.04 retitles the package to match the paper and renumbers the output tables to match the paper's exhibits. Every table reproduces version 1.03 byte for byte. Earlier versions carry the paper's former title, &quot;From Nominal Failure to Effective Exposure: Program-Level Earnings Accountability in a Multiproduct, Mixed-Finance Industry&quot;.</p>",
+  "description": "<p>Code and data that reproduce every table and figure in the paper. The pipeline scores religion and theology degree programs against the earnings test in the U.S. Department of Education's July 2026 final rule (91 FR 40136) using College Scorecard earnings, Federal Student Aid volume reports, IPEDS completions and residence, and ACS 2019–23 statistics. It compares theology with social work on field placement, earnings and debt, and evaluates the accommodations religious associations sought in the rulemaking. ACS microdata are not redistributed (IPUMS terms); the derived statistics are included. Run <code>python run_all.py</code>.</p><p>Version 1.05 retitles the package to match the paper, adds steps 13 to 15, and maps each output to the paper's current exhibit numbers. Steps 1 to 12 and their outputs are unchanged from version 1.04.</p>",
   "creators": [
     {
       "name": "O'Brien, Michael",
@@ -18,5 +18,5 @@
     "replication package"
   ],
   "access_right": "open",
-  "version": "1.04"
+  "version": "1.05"
 }

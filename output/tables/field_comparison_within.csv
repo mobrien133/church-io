@@ -1,0 +1,17 @@
+level,religion_field,outcome,pairs,religion_median,social_work_median,median_difference,share_religion_lower,wilcoxon_p
+Bachelor's,Theology/ministry (39),EARN_MDN_4YR,16,47734.0,50931.5,-5004.0,0.75,0.0506591796875
+Bachelor's,Theology/ministry (39),EARN_MDN_1YR,8,36465.75,41695.5,-2615.5,0.875,0.078125
+Bachelor's,Theology/ministry (39),DEBT_ALL_STGP_EVAL_MDN,8,24003.375,27000.0,-3803.625,0.75,0.25
+Bachelor's,Theology/ministry (39),no_earnings_4yr,15,0.038461538461538464,0.02,0.0,0.4666666666666667,0.529116513655497
+Bachelor's,Religious studies (38.02),EARN_MDN_4YR,12,51623.5,51108.0,-1234.0,0.6666666666666666,0.30126953125
+Bachelor's,Religious studies (38.02),EARN_MDN_1YR,4,,,,,
+Bachelor's,Religious studies (38.02),DEBT_ALL_STGP_EVAL_MDN,5,22438.0,22750.0,181.0,0.4,0.8125
+Bachelor's,Religious studies (38.02),no_earnings_4yr,10,0.07703703703703704,0.03647214854111406,0.047758620689655175,0.3,0.068359375
+Master's,Theology/ministry (39),EARN_MDN_4YR,12,59297.0,61654.0,-5563.0,0.75,0.17626953125
+Master's,Theology/ministry (39),EARN_MDN_1YR,8,48208.25,58554.0,-7747.5,0.875,0.109375
+Master's,Theology/ministry (39),DEBT_ALL_STGP_EVAL_MDN,10,35604.5,41000.0,-4712.5,0.7,0.4921875
+Master's,Theology/ministry (39),no_earnings_4yr,11,0.0625,0.022727272727272728,0.05055906660184735,0.09090909090909091,0.0185546875
+Master's,Religious studies (38.02),EARN_MDN_4YR,0,,,,,
+Master's,Religious studies (38.02),EARN_MDN_1YR,0,,,,,
+Master's,Religious studies (38.02),DEBT_ALL_STGP_EVAL_MDN,0,,,,,
+Master's,Religious studies (38.02),no_earnings_4yr,0,,,,,

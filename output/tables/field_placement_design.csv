@@ -1,0 +1,19 @@
+level,definition,group,n,share,se_srs,se_design,design_effect,z_design
+bachelor's only,narrow,theology,1734,0.1702,0.009,0.0115,1.6188,
+bachelor's only,narrow,social work,2463,0.2566,0.0088,0.0121,1.8846,
+bachelor's only,narrow,gap (social work minus theology),4197,0.0864,0.0126,0.0167,1.7492,5.1837
+bachelor's only,broad,theology,1734,0.2102,0.0098,0.0126,1.6574,
+bachelor's only,broad,social work,2463,0.3496,0.0096,0.0135,1.9634,
+bachelor's only,broad,gap (social work minus theology),4197,0.1393,0.0137,0.0184,1.8083,7.5538
+bachelor's only,common (2001-2060),theology,1734,0.2338,0.0102,0.0132,1.6909,
+bachelor's only,common (2001-2060),social work,2463,0.3544,0.0096,0.0135,1.9567,
+bachelor's only,common (2001-2060),gap (social work minus theology),4197,0.1206,0.014,0.0189,1.8175,6.3889
+graduate degree,narrow,theology,813,0.2687,0.0155,0.0207,1.7654,
+graduate degree,narrow,social work,3238,0.4295,0.0087,0.0124,2.0159,
+graduate degree,narrow,gap (social work minus theology),4051,0.1608,0.0178,0.0241,1.8281,6.6747
+graduate degree,broad,theology,813,0.2941,0.016,0.0214,1.7994,
+graduate degree,broad,social work,3238,0.5377,0.0088,0.0123,1.9635,
+graduate degree,broad,gap (social work minus theology),4051,0.2436,0.0182,0.0247,1.8392,9.8564
+graduate degree,common (2001-2060),theology,813,0.3585,0.0168,0.0232,1.9049,
+graduate degree,common (2001-2060),social work,3238,0.5401,0.0088,0.0123,1.9625,
+graduate degree,common (2001-2060),gap (social work minus theology),4051,0.1816,0.019,0.0263,1.919,6.9135
