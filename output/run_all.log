@@ -241,39 +241,49 @@ figures written: ['figure1.png', 'figure2.png']
 ===== 13_field_comparison
 == Group medians ==
      level                     field            control  programs  programs_with_earnings  earners  median_earn_4yr  median_earn_1yr  median_debt  programs_with_debt  median_debt_to_earnings  no_earnings_share_4yr
-Bachelor's Religious studies (38.02) Private, nonprofit       580                      34     3001          44660.0          22281.0      20985.5                   8                    0.476                  0.227
-Bachelor's Religious studies (38.02)             Public       140                       9      223          52716.0          41957.0      23125.0                   2                    0.430                  0.305
-Bachelor's       Social work (44.07) Private, nonprofit       301                     157     5840          52114.0          42197.5      24500.0                 101                    0.441                  0.074
-Bachelor's       Social work (44.07)             Public       329                     285    25159          50823.0          41086.0      20588.0                 279                    0.406                  0.040
-Bachelor's    Theology/ministry (39) Private, nonprofit      1017                     115     4694          44862.0          36660.5      22843.0                  81                    0.520                  0.118
+Bachelor's Religious studies (38.02) Private, nonprofit       573                      34     3001          44660.0          22281.0      20985.5                   8                    0.476                  0.227
+Bachelor's Religious studies (38.02)             Public       127                       8      198          52687.5          44149.5      23125.0                   1                    0.430                  0.322
+Bachelor's       Social work (44.07) Private, nonprofit       283                     140     4974          53537.0          42304.5      24754.5                  88                    0.441                  0.049
+Bachelor's       Social work (44.07)             Public       306                     268    21655          50995.5          41139.5      21250.0                 260                    0.409                  0.041
+Bachelor's    Theology/ministry (39) Private, nonprofit       989                     110     4427          44725.5          36660.5      22425.0                  75                    0.520                  0.116
 Bachelor's    Theology/ministry (39)             Public         2                       0        0              NaN              NaN          NaN                   0                      NaN                    NaN
-  Master's Religious studies (38.02) Private, nonprofit       150                       4      348          65111.0          51017.0      22289.0                   2                    0.407                  0.171
-  Master's Religious studies (38.02)             Public        42                       0        0              NaN              NaN          NaN                   0                      NaN                  1.000
-  Master's       Social work (44.07) Private, nonprofit       122                      82    15310          62681.5          56987.0      41000.0                  92                    0.750                  0.038
-  Master's       Social work (44.07)             Public       240                     194    32272          62615.0          55668.0      34747.5                 210                    0.560                  0.030
-  Master's    Theology/ministry (39) Private, nonprofit       847                     129     6847          59845.0          52509.0      36050.0                  69                    0.666                  0.095
+  Master's Religious studies (38.02) Private, nonprofit       149                       4      348          65111.0          51017.0      22289.0                   2                    0.407                  0.171
+  Master's Religious studies (38.02)             Public        38                       0        0              NaN              NaN          NaN                   0                      NaN                  1.000
+  Master's       Social work (44.07) Private, nonprofit       119                      79    15191          62913.0          57039.0      41000.0                  90                    0.753                  0.037
+  Master's       Social work (44.07)             Public       231                     185    27943          62412.0          55324.0      34500.0                 201                    0.548                  0.031
+  Master's    Theology/ministry (39) Private, nonprofit       824                     124     6613          59970.0          52509.0      35400.0                  66                    0.666                  0.097
   Master's    Theology/ministry (39)             Public         1                       0        0              NaN              NaN          NaN                   0                      NaN                    NaN
   -> output/tables/field_comparison_groups.csv
 == Within-institution pairs (religion minus social work) ==
      level            religion_field                outcome  pairs  religion_median  social_work_median  median_difference  share_religion_lower  wilcoxon_p
-Bachelor's    Theology/ministry (39)           EARN_MDN_4YR     17        47805.000           50351.000          -4828.000                 0.765       0.044
-Bachelor's    Theology/ministry (39)           EARN_MDN_1YR      9        36708.500           41728.000          -3839.000                 0.889       0.051
-Bachelor's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN     10        25873.000           27000.000          -2575.000                 0.800       0.096
-Bachelor's    Theology/ministry (39)        no_earnings_4yr     16            0.040               0.016              0.000                 0.438       0.315
-Bachelor's Religious studies (38.02)           EARN_MDN_4YR     13        52012.000           51605.000           -715.000                 0.692       0.266
-Bachelor's Religious studies (38.02)           EARN_MDN_1YR      5        41781.000           46092.000          -4135.000                 0.800       0.125
-Bachelor's Religious studies (38.02) DEBT_ALL_STGP_EVAL_MDN      6        22781.500           21284.500            694.500                 0.333       0.406
-Bachelor's Religious studies (38.02)        no_earnings_4yr     11            0.074               0.038              0.046                 0.273       0.060
-  Master's    Theology/ministry (39)           EARN_MDN_4YR     13        59368.000           61272.000          -5255.000                 0.692       0.216
-  Master's    Theology/ministry (39)           EARN_MDN_1YR      9        49433.000           56448.000          -7376.500                 0.889       0.074
-  Master's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN     11        36459.000           41000.000          -4541.000                 0.636       0.812
+Bachelor's    Theology/ministry (39)           EARN_MDN_4YR     16        47734.000           50931.500          -5004.000                 0.750       0.051
+Bachelor's    Theology/ministry (39)           EARN_MDN_1YR      8        36465.750           41695.500          -2615.500                 0.875       0.078
+Bachelor's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN      8        24003.375           27000.000          -3803.625                 0.750       0.250
+Bachelor's    Theology/ministry (39)        no_earnings_4yr     15            0.038               0.020              0.000                 0.467       0.529
+Bachelor's Religious studies (38.02)           EARN_MDN_4YR     12        51623.500           51108.000          -1234.000                 0.667       0.301
+Bachelor's Religious studies (38.02)           EARN_MDN_1YR      4              NaN                 NaN                NaN                   NaN         NaN
+Bachelor's Religious studies (38.02) DEBT_ALL_STGP_EVAL_MDN      5        22438.000           22750.000            181.000                 0.400       0.812
+Bachelor's Religious studies (38.02)        no_earnings_4yr     10            0.077               0.036              0.048                 0.300       0.068
+  Master's    Theology/ministry (39)           EARN_MDN_4YR     12        59297.000           61654.000          -5563.000                 0.750       0.176
+  Master's    Theology/ministry (39)           EARN_MDN_1YR      8        48208.250           58554.000          -7747.500                 0.875       0.109
+  Master's    Theology/ministry (39) DEBT_ALL_STGP_EVAL_MDN     10        35604.500           41000.000          -4712.500                 0.700       0.492
   Master's    Theology/ministry (39)        no_earnings_4yr     11            0.062               0.023              0.051                 0.091       0.019
   Master's Religious studies (38.02)           EARN_MDN_4YR      0              NaN                 NaN                NaN                   NaN         NaN
   Master's Religious studies (38.02)           EARN_MDN_1YR      0              NaN                 NaN                NaN                   NaN         NaN
   Master's Religious studies (38.02) DEBT_ALL_STGP_EVAL_MDN      0              NaN                 NaN                NaN                   NaN         NaN
   Master's Religious studies (38.02)        no_earnings_4yr      0              NaN                 NaN                NaN                   NaN         NaN
   -> output/tables/field_comparison_within.csv
-private nonprofit theology bachelor's programs: 1017; with published four-year earnings: 115
+private nonprofit theology bachelor's programs: 989; with published four-year earnings: 110
+institutions offering theology and social work (bachelor's or master's): 162; both at the bachelor's level: 131; both at the master's level: 49
+== Housing-allowance request refused and granted ==
+     level                         scenario  shift_pct  theology_median  public_social_work_median   gap  gap_pct  pairs  within_median_difference  share_theology_lower  wilcoxon_p  ba_fail  grad_fail_national  pct_grad_earners_national
+Bachelor's     Refused (published earnings)        0.0            44726                    50995.5 -6270    -12.3     16                     -5004                 0.750       0.051     14.0                   5                        1.8
+Bachelor's Granted, allowance 15% of salary        1.8            45535                    50995.5 -5460    -10.7     16                     -4222                 0.625       0.105     14.0                   4                        1.4
+Bachelor's Granted, allowance 50% of salary        6.3            47530                    50995.5 -3466     -6.8     16                     -2296                 0.562       0.528     13.0                   2                        0.8
+  Master's     Refused (published earnings)        0.0            59970                    62412.0 -2442     -3.9     12                     -5563                 0.750       0.176     14.0                   5                        1.8
+  Master's Granted, allowance 15% of salary        2.3            61331                    62412.0 -1081     -1.7     12                     -4323                 0.667       0.266     14.0                   4                        1.4
+  Master's Granted, allowance 50% of salary        7.1            64252                    62412.0  1840      2.9     12                     -1663                 0.583       0.677     13.0                   2                        0.8
+  -> output/tables/housing_request_comparison.csv
 
 ===== 14_field_placement
 rebuilt data/acs/acs_field_placement.csv from field_placement_summary.csv

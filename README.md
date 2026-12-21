@@ -85,7 +85,7 @@ python run_all.py
 | 10 | `10_universe.py` | Program universe and unreported programs |
 | 11 | `11_bootstrap.py` | Bootstrap intervals |
 | 12 | `12_figures.py` | Figures 1 and 2 |
-| 13 | `13_field_comparison.py` | Religion and social work programs compared on Scorecard earnings, debt and the share with no reported earnings; group medians and within-institution pairs |
+| 13 | `13_field_comparison.py` | Religion and social work programs, at the rule's unit, compared on Scorecard earnings, debt and the share with no reported earnings; group medians, within-institution pairs, and the earnings comparison with the housing-allowance request refused and granted |
 | 14 | `14_field_placement.py` | Share of theology and social work degree holders working in their field (ACS). Rebuilds `data/acs/acs_field_placement.csv` only if the extract is present |
 
 `code/config.py` holds paths and constants. `code/common.py` holds the shared loaders: the program file, thresholds, in-state shares and polity coding.
@@ -102,6 +102,7 @@ python run_all.py
 | Figure 2 | `output/figures/figure2.png` | 12 | Figure 2 |
 | Field comparison, group medians (exhibit number to be assigned) | `output/tables/field_comparison_groups.csv` | 13 | new |
 | Field comparison, within-institution pairs (exhibit number to be assigned) | `output/tables/field_comparison_within.csv` | 13 | new |
+| Housing-allowance request refused and granted (exhibit number to be assigned) | `output/tables/housing_request_comparison.csv` | 13 | new |
 | Field placement (exhibit number to be assigned) | `output/tables/field_placement.csv` | 14 | new |
 | Table A1 (the preview against the rule's measure) | Descriptive; no computation | — | Table 1 |
 | Table B1 (graduate theology programs) | `output/tables/tableB1_graduate_theology.csv` | 03 | Table 2 |

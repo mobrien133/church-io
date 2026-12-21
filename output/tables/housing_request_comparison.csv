@@ -1,0 +1,7 @@
+level,scenario,shift_pct,theology_median,public_social_work_median,gap,gap_pct,pairs,within_median_difference,share_theology_lower,wilcoxon_p,ba_fail,grad_fail_national,pct_grad_earners_national
+Bachelor's,Refused (published earnings),0.0,44726,50995.5,-6270,-12.3,16,-5004,0.75,0.051,14.0,5,1.8
+Bachelor's,"Granted, allowance 15% of salary",1.8,45535,50995.5,-5460,-10.7,16,-4222,0.625,0.105,14.0,4,1.4
+Bachelor's,"Granted, allowance 50% of salary",6.3,47530,50995.5,-3466,-6.8,16,-2296,0.562,0.528,13.0,2,0.8
+Master's,Refused (published earnings),0.0,59970,62412.0,-2442,-3.9,12,-5563,0.75,0.176,14.0,5,1.8
+Master's,"Granted, allowance 15% of salary",2.3,61331,62412.0,-1081,-1.7,12,-4323,0.667,0.266,14.0,4,1.4
+Master's,"Granted, allowance 50% of salary",7.1,64252,62412.0,1840,2.9,12,-1663,0.583,0.677,13.0,2,0.8
