@@ -1,6 +1,6 @@
-"""Step 13. Religion and social work programs compared on Scorecard outcomes (Section 5.2, Tables 2 and 6).
+"""Step 13. Religion and social work programs compared on Scorecard outcomes (Section 5.2, Tables 2 and 8).
 
-Programs are at the rule's unit (common.programs): institution (six-digit OPEID), four-digit CIP code and credential
+Programs are a four-digit approximation of the rule's six-digit program (common.programs): institution (six-digit OPEID), four-digit CIP code and credential
 level, Puerto Rico excluded and multi-campus records that repeat a program combined. Fields: theology and religious
 vocations (CIP 39), religious studies (CIP 38.02) and social work (CIP 44.07), bachelor's (CREDLEV 3) and master's
 (CREDLEV 5). Outcomes are the published program medians: earnings one and four years after completion, median federal

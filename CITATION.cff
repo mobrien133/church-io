@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this package, please cite the paper and the package."
-title: "Replication package for: Who Does a Program-Level Earnings Test Reach? Nominal Failure and Effective Exposure in Religious Higher Education"
+title: "Replication package for: Who Does a Program-Level Earnings Test Reach? Ministry Training, Field Placement and the Rulemaking Record"
 type: software
 authors:
   - family-names: "O'Brien"
     given-names: "Michael"
     orcid: "https://orcid.org/0009-0002-8028-843X"
-version: "1.04"
+version: "1.05"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24365289"
-    description: "Version 1.03, archived under the paper's former title"
-date-released: "2026-12-13"
+    value: "10.5281/zenodo.25178546"
+    description: "Version 1.04, archived under the paper's former title"
+date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/mobrien133/church-io"
 keywords:
