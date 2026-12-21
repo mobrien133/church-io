@@ -286,7 +286,7 @@ Bachelor's Granted, allowance 50% of salary        6.3            47530         
   -> output/tables/housing_request_comparison.csv
 
 ===== 14_field_placement
-rebuilt data/acs/acs_field_placement.csv from field_placement_summary.csv
+IPUMS extract not present; using the committed counts in data/acs/acs_field_placement.csv.
       field           level  n_employed  in_labor_force  employed  unemployment_rate  in_field_narrow  in_field_broad  community_social_service  se_narrow  se_broad
    Theology bachelor's only        1734           0.890     0.879              0.011            0.170           0.210                     0.234      0.009     0.010
    Theology graduate degree         813           0.935     0.915              0.022            0.269           0.294                     0.358      0.016     0.016
@@ -299,7 +299,6 @@ graduate degree, narrow: social work minus theology = 0.161 (se 0.018, z = 9.0)
 graduate degree, broad: social work minus theology = 0.244 (se 0.018, z = 13.4)
 
 ===== 15_appeal_and_allowance
-Rebuilt the four ACS summaries from phase2_results.json
   -> output/tables/table7_credential_premium.csv
                           occupation  median_hs  n_hs  median_ba  n_ba  median_grad  n_grad  ba_over_hs_log  ba_over_hs_se  ba_over_hs_pct  grad_over_ba_log  grad_over_ba_se  grad_over_ba_pct
                        clergy (2040)    36000.0   158    45020.0  1038      52115.0    1043           0.281          0.101            32.5             0.079            0.035               8.2
