@@ -5,9 +5,10 @@ Inputs are four summaries of the IPUMS USA extract, committed in data/acs/ becau
   acs_credential_premium.csv  differences in log earnings by credential within occupation, age and hours held fixed
   acs_placement_design.csv    field-placement shares and gaps with standard errors from the survey's strata and clusters
   acs_allowance_grid.csv      shifts in group medians when the housing allowance is added or stripped, by allowance, share of
-                              clergy opted out of Social Security, and (graduate group) clergy share after reweighting
-code/ipums/phase2_extract.py produces them from the extract as one file, phase2_results.json. If that file is present at
-data/raw/ipums/phase2_results.json this step rebuilds the four summaries from it; otherwise it reads the committed copies.
+                              ministers opted out of Social Security (applied as a mixture), minister definition, and
+                              (graduate group) clergy share after reweighting; built by code/ipums/build_allowance_summaries.py
+code/ipums/phase2_extract.py produces the first three from the extract as one file, phase2_results.json. If that file is
+present at data/raw/ipums/phase2_results.json this step rebuilds them from it; otherwise it reads the committed copies.
 
 Outputs (output/tables/):
   table7_credential_premium.csv   Table 7
@@ -29,7 +30,6 @@ if src.exists():
     a.to_csv(C.ACS / "acs_occ_credential.csv", index=False)
     pd.DataFrame(J["premium_reg"]).to_csv(C.ACS / "acs_credential_premium.csv", index=False)
     pd.DataFrame(J["placement"]).to_csv(C.ACS / "acs_placement_design.csv", index=False)
-    pd.DataFrame(J["allowance"]).to_csv(C.ACS / "acs_allowance_grid.csv", index=False)
     print("Rebuilt the four ACS summaries from", src.name)
 A = pd.read_csv(C.ACS / "acs_occ_credential.csv")
 B = pd.read_csv(C.ACS / "acs_credential_premium.csv")
@@ -62,13 +62,14 @@ save(P.round(4), "field_placement_design.csv")
 g = P[P.group.str.startswith("gap")]
 print(g[["level", "definition", "share", "se_srs", "se_design", "design_effect", "z_design"]].round(4).to_string(index=False))
 
-# Failing programs under each allowance and opt-out share
+# Failing programs under each allowance and opt-out share. The opt-out share is applied as a mixture (up_mix, dn_mix);
+# up_att and dn_att keep the earlier treatment that scaled every minister by allowance x (1 - opt-out), as a sensitivity.
 ba = pd.read_csv(C.DER / "religion_ba_scored.csv", dtype={"CIPCODE": str})
 gr = pd.read_csv(C.DER / "grad_programs_scored.csv")
 is39 = ba.CIPCODE.str.zfill(4).str.startswith("39")
 T, PH, G = "BA field 49 (theology)", "BA field 48 (phil/relig)", "Grad, BA field 49"
 D["opt"] = D.opt_out.round(3)
-obs = D[np.isclose(D.clergy_share_used, D.clergy_share_actual)]
+MAIN = "clergy and other religious workers"
 
 
 def gfail(s):
@@ -77,29 +78,36 @@ def gfail(s):
 
 
 rows = []
-for (s, o), t in obs[obs.group == T].groupby(["allowance", "opt"]):
-    t = t.iloc[0]; p = obs[(obs.group == PH) & (obs.allowance == s) & (obs.opt == o)].iloc[0]
-    q = obs[(obs.group == G) & (obs.allowance == s) & (obs.opt == o)].iloc[0]
-    r = dict(allowance=s, opt_out=o)
-    for lab, col in [("added", "up_pct"), ("stripped", "dn_pct"), ("stripped_w2_base", "w2_base_netted_to_w2")]:
-        e = ba.earn4 * (1 + np.where(is39, t[col], p[col]))
-        r[f"ba_shift_{lab}"] = round(100 * t[col], 1); r[f"ba_fail_{lab}"] = int((e < ba.th_rule).sum())
-        n, i = gfail(q[col])
-        r[f"grad_shift_{lab}"] = round(100 * q[col], 1); r[f"grad_fail_{lab}"] = n; r[f"grad_fail_instate_{lab}"] = i
-    rows.append(r)
-ho = pd.DataFrame(rows); save(ho, "housing_opt_out.csv"); print(ho.to_string(index=False))
+for mn in D.minister.unique():
+    obs = D[(D.minister == mn) & np.isclose(D.share_used, D.share_actual)]
+    for (s, o), t in obs[obs.group == T].groupby(["allowance", "opt"]):
+        t = t.iloc[0]; p = obs[(obs.group == PH) & (obs.allowance == s) & (obs.opt == o)].iloc[0]
+        q = obs[(obs.group == G) & (obs.allowance == s) & (obs.opt == o)].iloc[0]
+        r = dict(minister=mn, allowance=s, opt_out=o)
+        for lab, col in [("added", "up_mix"), ("stripped", "dn_mix"), ("stripped_w2_base", "w2_base_netted_to_w2"),
+                         ("added_scaled", "up_att"), ("stripped_scaled", "dn_att")]:
+            e = ba.earn4 * (1 + np.where(is39, t[col], p[col]))
+            r[f"ba_shift_{lab}"] = round(100 * t[col], 1); r[f"ba_fail_{lab}"] = int((e < ba.th_rule).sum())
+            n, i = gfail(q[col])
+            r[f"grad_shift_{lab}"] = round(100 * q[col], 1); r[f"grad_fail_{lab}"] = n; r[f"grad_fail_instate_{lab}"] = i
+        rows.append(r)
+ho = pd.DataFrame(rows); save(ho, "housing_opt_out.csv")
+print(ho[["minister", "allowance", "opt_out", "ba_shift_added", "ba_fail_added", "grad_shift_added", "grad_fail_added", "ba_shift_stripped",
+          "ba_fail_stripped", "grad_shift_stripped", "grad_fail_stripped", "grad_fail_instate_stripped", "grad_shift_stripped_w2_base",
+          "grad_fail_stripped_w2_base", "grad_fail_added_scaled", "grad_fail_stripped_scaled"]].to_string(index=False))
 
 # Table 9
 rows = []
 for _, q in D[D.group == G].iterrows():
-    n, i = gfail(q.dn_pct); n2, i2 = gfail(q.w2_base_netted_to_w2)
-    rows.append(dict(clergy_share=round(q.clergy_share_used, 2), observed_share=bool(np.isclose(q.clergy_share_used, q.clergy_share_actual)),
-                     allowance=q.allowance, opt_out=q.opt, shift_pct=round(100 * q.dn_pct, 1), grad_fail_national=n, grad_fail_instate=i,
+    n, i = gfail(q.dn_mix); n2, i2 = gfail(q.w2_base_netted_to_w2)
+    rows.append(dict(minister=q.minister, clergy_share=round(q.share_used, 2), observed_share=bool(np.isclose(q.share_used, q.share_actual)),
+                     allowance=q.allowance, opt_out=q.opt, shift_pct=round(100 * q.dn_mix, 1), grad_fail_national=n, grad_fail_instate=i,
                      shift_pct_w2_base=round(100 * q.w2_base_netted_to_w2, 1), grad_fail_national_w2_base=n2, grad_fail_instate_w2_base=i2))
 t9 = pd.DataFrame(rows); save(t9, "table9_allowance_stress.csv")
-m = t9[np.isclose(t9.opt_out, 0.333) & t9.clergy_share.isin([0.29, 0.5, 0.7, 0.9])]
-print("Table 9 (one-third opted out): shift in percent, then failing programs against the national comparator")
-print(m.pivot(index="clergy_share", columns="allowance", values="shift_pct").to_string())
-print(m.pivot(index="clergy_share", columns="allowance", values="grad_fail_national").to_string())
-m2 = t9[np.isclose(t9.opt_out, 0.2)]
-print("one-fifth opted out: failures from", m2.grad_fail_national.min(), "to", m2.grad_fail_national.max())
+for mn in t9.minister.unique():
+    for o in [0.333, 0.2]:
+        m = t9[(t9.minister == mn) & np.isclose(t9.opt_out, o)]
+        m = m[m.observed_share | m.clergy_share.isin([0.5, 0.7, 0.9])]
+        print(f"Table 9 grid, {mn}, opt-out {o}: shift in percent, then failing programs against the national comparator")
+        print(m.pivot(index="clergy_share", columns="allowance", values="shift_pct").to_string())
+        print(m.pivot(index="clergy_share", columns="allowance", values="grad_fail_national").to_string())

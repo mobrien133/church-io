@@ -14,7 +14,7 @@ Crown College,3907,MN,0.5072463768115942,32718.0,34795.0,-2077.0,26.0,False,cond
 Uta Mesivta of Kiryas Joel,3802,NY,0.9946996466431096,29579.0,30793.0,-1214.0,299.0,True,conditional,t8
 Southeastern University,3907,FL,0.4434628975265017,30430.0,31269.0,-839.0,17.0,False,conditional,"state_th,res_alt,t4,t8,h_up50"
 Bethany Global University,3903,MN,0.1818181818181818,31744.0,31269.0,475.0,43.0,False,conditional,"state_th,res_alt,h_dn15,h_dn50"
-Franciscan University of Steubenville,3801,OH,0.167420814479638,31906.0,31269.0,637.0,26.0,False,conditional,h_dn50
+Franciscan University of Steubenville,3801,OH,0.167420814479638,31906.0,31269.0,637.0,26.0,False,robust pass,
 University of St Thomas,3802,MN,0.7849936948297604,35960.0,34795.0,1165.0,22.0,False,robust pass,
 Crown College,3904,MN,0.5072463768115942,36826.0,34795.0,2031.0,38.0,False,conditional,h_dn50
 The University of Texas Rio Grande Valley,3801,TX,0.9875216637781628,33457.0,31171.0,2286.0,20.0,False,robust pass,
