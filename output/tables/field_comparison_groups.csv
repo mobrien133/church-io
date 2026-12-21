@@ -1,0 +1,25 @@
+level,field,control,programs,programs_with_earnings,earners,median_earn_4yr,median_earn_1yr,median_debt,programs_with_debt,median_debt_to_earnings,no_earnings_share_4yr
+Bachelor's,Religious studies (38.02),Foreign,4,0,0,,,,0,,
+Bachelor's,Religious studies (38.02),"Private, for-profit",1,1,22,48336.0,,,0,,0.12
+Bachelor's,Religious studies (38.02),"Private, nonprofit",580,34,3001,44660.0,22281.0,20985.5,8,0.4761783493559135,0.2269448737764039
+Bachelor's,Religious studies (38.02),Public,140,9,223,52716.0,41957.0,23125.0,2,0.42992061573927753,0.3052959501557632
+Bachelor's,Social work (44.07),Foreign,7,0,0,,,,0,,
+Bachelor's,Social work (44.07),"Private, for-profit",3,1,274,53716.0,42820.0,36466.0,3,0.5627559758731104,0.04529616724738676
+Bachelor's,Social work (44.07),"Private, nonprofit",301,157,5840,52114.0,42197.5,24500.0,101,0.44131043814678583,0.07404471222451245
+Bachelor's,Social work (44.07),Public,329,285,25159,50823.0,41086.0,20588.0,279,0.4061252829070684,0.03958619636585738
+Bachelor's,Theology/ministry (39),Foreign,8,1,17,65044.0,,,0,,0.10526315789473684
+Bachelor's,Theology/ministry (39),"Private, for-profit",2,1,311,45165.0,41227.0,31334.0,1,0.6937672976862614,0.12885154061624648
+Bachelor's,Theology/ministry (39),"Private, nonprofit",1017,115,4694,44862.0,36660.5,22843.0,81,0.5202094223780381,0.11800075159714393
+Bachelor's,Theology/ministry (39),Public,2,0,0,,,,0,,
+Master's,Religious studies (38.02),Foreign,5,0,0,,,,0,,1.0
+Master's,Religious studies (38.02),"Private, for-profit",1,0,0,,,,0,,
+Master's,Religious studies (38.02),"Private, nonprofit",150,4,348,65111.0,51017.0,22289.0,2,0.4068329278183293,0.17142857142857143
+Master's,Religious studies (38.02),Public,42,0,0,,,,0,,1.0
+Master's,Social work (44.07),Foreign,25,0,0,,,,0,,1.0
+Master's,Social work (44.07),"Private, for-profit",4,1,473,63559.0,60586.0,42125.0,3,1.0751270473103731,0.008385744234800839
+Master's,Social work (44.07),"Private, nonprofit",122,82,15310,62681.5,56987.0,41000.0,92,0.7500914745700695,0.03807489318924353
+Master's,Social work (44.07),Public,240,194,32272,62615.0,55668.0,34747.5,210,0.5598202989774455,0.029763694305814443
+Master's,Theology/ministry (39),Foreign,22,0,0,,,,0,,1.0
+Master's,Theology/ministry (39),"Private, for-profit",2,1,142,52623.0,54109.0,39714.0,1,0.7546890143093324,0.2755102040816326
+Master's,Theology/ministry (39),"Private, nonprofit",847,129,6847,59845.0,52509.0,36050.0,69,0.6664662116804654,0.09514999339236158
+Master's,Theology/ministry (39),Public,1,0,0,,,,0,,
